@@ -11,29 +11,12 @@ typedef struct
 	int cell_size;
 } World;
 
-/*
-static inline float Hash2(int seed)
-{
-	seed = (seed << 13) ^ seed;
-	return 1.0f - ((seed * (seed * seed * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0f;
-}
-*/
-
 static inline float Hash(int x, int y, int seed)
 {
 	int n = x * 374761393 + y * 668265263 + seed * 982451653;
 	n = (n ^ (n >> 13)) * 1274126177;
 	return (float)(n & 0x7fffffff) / 2147483647.0f;
 }
-
-static Color palette[] =
-{
-	{0x2D,0x30,0x47,0xFF},  // Background - "Space Indigo"
-	{0x41,0x9D,0x78,0xFF},  // Primary - "Seaweed"
-	{0xE0,0xA4,0x58,0xFF},  // Secondary - "Sunlit Clay"
-	{0xC3,0x3C,0x54,0xFF},  // Tertiary - "Rosewood"
-	{0xA1,0xB5,0xD8,0xFF},  // Accent - "Powder Blue"
-};
 
 static inline void DrawPlanet(int cx, int cy, int seed, int cell_size)
 {
@@ -102,7 +85,7 @@ int main(void)
 
 		BeginDrawing();
 
-			ClearBackground(palette[0]);
+			ClearBackground((Color){0x2D,0x30,0x47,0xFF});
 
 			rlPushMatrix();
 
